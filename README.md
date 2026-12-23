@@ -100,7 +100,7 @@ FastAPI, Uvicorn, Pydantic, `cryptography`, segno (QR codes), pytest, GitHub Act
 
 ## License
 
-Choose a license before the first public release (MIT is a common choice).
+Released under the MIT License (see `LICENSE`).
 
 ## v0.5 additions
 - New Home page with a live embedded verifier, measured proof tiles and a short sourced "why".

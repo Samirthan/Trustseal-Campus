@@ -237,7 +237,7 @@ def create_app(
         for route, page in (
             ("/verify", "verify.html"), ("/wallet", "wallet.html"), ("/console", "console.html"),
             ("/transparency", "transparency.html"), ("/learn", "learn.html"),
-            ("/about", "about.html"), ("/evidence", "evidence.html"),
+            ("/about", "about.html"), ("/attack", "attack.html"), ("/evidence", "evidence.html"),
         ):
             def _page(page=page):
                 return FileResponse(WEB_DIR / page)

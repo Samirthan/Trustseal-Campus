@@ -57,7 +57,7 @@ export async function api(path, { method = 'GET', key, body } = {}) {
 
 export function renderNav(active) {
   const primary = [['/', 'Home'], ['/verify', 'Verify'], ['/wallet', 'Offline check'], ['/evidence', 'Evidence'], ['/console', 'Issuer console']];
-  const more = [['/transparency', 'Transparency log'], ['/learn', 'How hashing works'], ['/about', 'About and sources'], ['/docs', 'API docs']];
+  const more = [['/attack', 'Attack lab'], ['/transparency', 'Transparency log'], ['/learn', 'How hashing works'], ['/about', 'About and sources'], ['/docs', 'API docs']];
   const logo = svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' },
     svg('path', { d: 'M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linejoin': 'round' }),
     svg('path', { d: 'm8.5 12 2.5 2.5 4.5-5', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));

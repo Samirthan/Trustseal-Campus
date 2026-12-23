@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attack lab · TrustSeal Campus</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="nav" id="nav"></header>
+<main>
+  <section class="hero"><p class="eyebrow">Red team yourself</p><h1>Try to forge it</h1>
+  <p>Start from a genuine sealed sample. Each button below is a real forgery attempt. Your browser re-runs the full check, and you see exactly which step catches it.</p></section>
+  <section class="card"><h2 class="sec">Attacks</h2><p class="note" id="status">Loading the genuine sample…</p>
+    <div class="attacks" id="attacks"></div></section>
+  <section class="card" id="outcome" hidden><h2 class="sec" id="otitle"></h2><div id="overdict"></div><ul class="checks" id="osteps"></ul><p class="note" id="owhy"></p></section>
+  <p class="note">Honest note: these attacks show the checking logic. The one attack no code can stop is an issuer whose secret key is stolen, so keep keys in a KMS or HSM. See <a href="/about">About</a> and the threat model in <code>docs/THREAT_MODEL.md</code>.</p>
+</main>
+<footer id="foot"></footer>
+<script type="module" src="/static/attack.js"></script>
+</body>
+</html>

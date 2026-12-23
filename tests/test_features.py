@@ -97,7 +97,7 @@ def test_security_headers_and_csp(client):
     assert "content-security-policy" not in client.get("/docs").headers  # Swagger needs its own scripts
 
 
-@pytest.mark.parametrize("path", ["/", "/verify", "/wallet", "/console", "/transparency", "/learn", "/about", "/evidence", "/static/evidence.json", "/static/common.js", "/static/style.css", "/static/favicon.svg"])
+@pytest.mark.parametrize("path", ["/", "/verify", "/wallet", "/console", "/transparency", "/learn", "/about", "/attack", "/evidence", "/static/evidence.json", "/static/common.js", "/static/style.css", "/static/favicon.svg"])
 def test_pages_served(client, path):
     assert client.get(path).status_code == 200
 
