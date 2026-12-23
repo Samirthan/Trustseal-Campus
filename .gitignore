@@ -6,3 +6,5 @@ data/
 *.key
 *.key.pub
 .env
+
+data-*/
