@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" font-family="Georgia, serif">
+  <rect width="800" height="520" fill="#fffdf7"/>
+  <rect x="16" y="16" width="768" height="488" fill="none" stroke="#a92518" stroke-width="6"/>
+  <text x="400" y="110" text-anchor="middle" font-size="40" font-weight="bold" fill="#a92518">Internship Offer</text>
+  <line x1="200" y1="135" x2="600" y2="135" stroke="#a92518" stroke-width="2"/>
+  <text x="400" y="230" text-anchor="middle" font-size="24" fill="#14202e">Pay a 5000 processing fee</text>
+  <text x="400" y="274" text-anchor="middle" font-size="24" fill="#14202e">to confirm your place today</text>
+  <text x="400" y="318" text-anchor="middle" font-size="24" fill="#14202e">Serial: TS-DEMO-9999</text>
+  <text x="400" y="362" text-anchor="middle" font-size="24" fill="#14202e">Issued by Fast Hire Ltd</text>
+  <text x="400" y="470" text-anchor="middle" font-size="16" fill="#8a1c12">SAMPLE - FICTIONAL - NOT A REAL DOCUMENT</text>
+</svg>

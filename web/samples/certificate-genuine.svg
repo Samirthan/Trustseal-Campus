@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" font-family="Georgia, serif">
+  <rect width="800" height="520" fill="#fffdf7"/>
+  <rect x="16" y="16" width="768" height="488" fill="none" stroke="#1f5fd6" stroke-width="6"/>
+  <text x="400" y="110" text-anchor="middle" font-size="40" font-weight="bold" fill="#1f5fd6">Certificate of Completion</text>
+  <line x1="200" y1="135" x2="600" y2="135" stroke="#1f5fd6" stroke-width="2"/>
+  <text x="400" y="230" text-anchor="middle" font-size="24" fill="#14202e">Awarded to Sample Student</text>
+  <text x="400" y="274" text-anchor="middle" font-size="24" fill="#14202e">Introduction to Cybersecurity</text>
+  <text x="400" y="318" text-anchor="middle" font-size="24" fill="#14202e">Grade: B+</text>
+  <text x="400" y="362" text-anchor="middle" font-size="24" fill="#14202e">Serial: TS-DEMO-0001</text>
+  <text x="400" y="406" text-anchor="middle" font-size="24" fill="#14202e">Issued by Demo Campus (fictional)</text>
+  <text x="400" y="470" text-anchor="middle" font-size="16" fill="#8a1c12">SAMPLE - FICTIONAL - NOT A REAL DOCUMENT</text>
+</svg>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence · TrustSeal Campus</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="nav" id="nav"></header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">Measured, not claimed</p>
+    <h1>Evidence</h1>
+    <p id="meta">Loading the latest run…</p>
+  </section>
+  <section class="strip" id="tiles"></section>
+  <section class="card"><h2 class="sec">1. Does a tiny edit slip through?</h2><p id="t1" class="note"></p><div class="tablewrap"><table><thead><tr><th>Kind of edit</th><th>Tried</th><th>Caught</th></tr></thead><tbody id="bykind"></tbody></table></div></section>
+  <section class="card"><h2 class="sec">2. Proof size as batches grow</h2><p class="note">A proof is a handful of 32-byte hashes. It grows with the logarithm of the batch size, so ten thousand documents need only 14.</p><div id="chart"></div><div class="tablewrap"><table><thead><tr><th>Documents</th><th>Proof hashes</th><th>Proof bytes</th><th>Make a proof (ms)</th><th>Check a proof (µs)</th></tr></thead><tbody id="scale"></tbody></table></div></section>
+  <section class="card"><h2 class="sec">3. Can the log be rewritten?</h2><ul class="plain" id="logres"></ul></section>
+  <section class="card"><h2 class="sec">Weaknesses this exposed</h2><ul class="plain">
+    <li><strong>The newest log entry can be rewritten unnoticed</strong> if the attacker also recomputes its hash, because nothing later points at it. The fix is to copy the head hash somewhere public (planned: publish it automatically).</li>
+    <li><strong>Making a proof gets slower as batches grow</strong>, because the code recomputes sibling subtrees. Checking stays fast. Caching the tree is planned.</li>
+  </ul></section>
+  <section class="card"><h2 class="sec">What this does not show</h2><ul class="plain">
+    <li>The documents are synthetic, and the run is on one machine.</li>
+    <li>It shows the checking logic works. It does not show that an issuer is honest or that a signing key is safe.</li>
+    <li>No independent security audit has been done.</li></ul>
+  <p class="note">Reproduce it: <code>python -m trustseal.evidence</code> (about 20 seconds). The full write-up is <code>docs/EVIDENCE.md</code>.</p></section>
+</main>
+<footer id="foot"></footer>
+<script type="module" src="/static/evidence.js"></script>
+</body>
+</html>

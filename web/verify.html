@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustSeal Campus</title>
+<meta name="description" content="Check that a certificate, result sheet or letter is genuine. Your file never leaves your device.">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="nav" id="nav"></header>
+<main>
+  <section class="hero">
+    <h1>Is this document real?</h1>
+    <p>Drop a certificate, result sheet or letter. Its fingerprint is computed on your device and checked against the issuer's signed records. The file itself is never uploaded.</p>
+  </section>
+
+  <section class="card" aria-labelledby="chk">
+    <h2 id="chk">Check a document</h2>
+    <div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose a document to check">
+      <strong>Drop a file here, or click to choose</strong>
+      Any file type. Change one letter and it will no longer match.
+    </div>
+    <input id="file" type="file" hidden>
+    <div id="banner"></div>
+    <div id="result" role="status" aria-live="polite"></div>
+    <noscript><p class="err">This page needs JavaScript to fingerprint your file.</p></noscript>
+  </section>
+
+  <section class="card" id="samples" hidden>
+    <h2>No file handy? Try a sample</h2>
+    <p class="note">Fictional documents, each marked SAMPLE. One click checks the file and shows the verdict. Use <em>save</em> to download one, then drop it above or edit it and see what changes.</p>
+    <div id="samplebtns"></div>
+  </section>
+
+  <section class="steps" aria-label="How it works">
+    <div class="card"><span class="num">1</span><h2>Fingerprint</h2><p class="note">Your browser computes a SHA-256 fingerprint. A single changed character gives a completely different one.</p></div>
+    <div class="card"><span class="num">2</span><h2>Proof</h2><p class="note">The issuer's batch is a Merkle tree. A short proof links your fingerprint to one signed root.</p></div>
+    <div class="card"><span class="num">3</span><h2>Signature</h2><p class="note">The root is signed by the issuer. Your browser re-checks the proof and signature itself, without trusting the server's answer.</p></div>
+  </section>
+
+  <section class="statsrow" id="stats" aria-label="Service statistics"></section>
+</main>
+<footer id="foot"></footer>
+<script type="module" src="/static/verify.js"></script>
+</body>
+</html>

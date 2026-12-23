@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transparency log · TrustSeal Campus</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="nav" id="nav"></header>
+<main>
+  <section class="hero">
+    <h1>Transparency log</h1>
+    <p>Every sealed batch is chained to the one before it. If anyone edits history, the chain breaks, and your browser can see it.</p>
+  </section>
+  <section class="card"><div id="summary"></div></section>
+  <section class="card"><h2>Chain</h2><div class="chain" id="chain"></div><p class="note" id="empty"></p></section>
+</main>
+<footer id="foot"><p>Copy the head hash somewhere public (a repository, a notice board). If the service ever shows a different history, the mismatch exposes it.</p></footer>
+<script type="module" src="/static/transparency.js"></script>
+</body>
+</html>

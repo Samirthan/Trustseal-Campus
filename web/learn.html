@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How hashing works · TrustSeal Campus</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="nav" id="nav"></header>
+<main>
+  <section class="hero">
+    <h1>Change one letter. Watch the fingerprint.</h1>
+    <p>A SHA-256 fingerprint has 256 bits. Edit the text below and see how many bits flip. This is why a forged certificate cannot match the original.</p>
+  </section>
+  <section class="card">
+    <div class="fields">
+      <div class="field"><label for="a">Original</label><textarea id="a" spellcheck="false">Certificate: Sample Student, Grade B+</textarea></div>
+      <div class="field"><label for="b">Edited copy</label><textarea id="b" spellcheck="false">Certificate: Sample Student, Grade A+</textarea></div>
+    </div>
+    <p><span class="bigstat" id="count">–</span> <span class="note" id="pct"></span></p>
+    <div class="steps" id="grids"></div>
+    <p class="note">Blue squares are 1-bits, grey are 0-bits. Red squares in the third grid are the bits that differ. Two unrelated fingerprints differ in about half of their bits.</p>
+    <dl class="facts"><dt>Original</dt><dd><code id="ha"></code></dd><dt>Edited</dt><dd><code id="hb"></code></dd></dl>
+  </section>
+  <section class="card">
+    <h2>Why this protects students</h2>
+    <p class="note">TrustSeal never needs your document. It only compares fingerprints, so a school can prove a certificate is genuine without storing it, and a verifier can catch even a one-character change such as a grade, a date or a serial number.</p>
+  </section>
+</main>
+<footer id="foot"></footer>
+<script type="module" src="/static/learn.js"></script>
+</body>
+</html>

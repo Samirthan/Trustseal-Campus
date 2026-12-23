@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustSeal Campus · Is that certificate real?</title>
+<meta name="description" content="Check that a certificate or letter is genuine in seconds, without uploading it. Merkle proofs, digital signatures and a public log. Built for Cosmo Hacks 2026.">
+<meta property="og:title" content="TrustSeal Campus">
+<meta property="og:description" content="Know a certificate is real in two seconds. Change one letter and it fails.">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="nav" id="nav"></header>
+<main class="wide">
+
+  <section class="hero2">
+    <div class="copy">
+      <p class="eyebrow">Cosmo Hacks 2026 · College/University · Tech for Student &amp; Community Life</p>
+      <h1>Is that certificate <span class="grad">real</span>? Know in two seconds.</h1>
+      <p class="lede">Schools sign a fingerprint of every document. You check a file against those signed records, right in your browser. Change one letter and it fails.</p>
+      <div class="fp" id="fp" aria-label="Two fingerprints that differ completely after one character changes"></div>
+      <div class="ctas">
+        <a class="btn primary" href="/evidence">See the evidence</a>
+        <a class="btn" href="/learn">Watch one letter change everything</a>
+      </div>
+    </div>
+
+    <div class="card demo glow" id="demo">
+      <h2>Try it now</h2>
+      <p class="note">Pick a sample, or drop any file. Nothing is uploaded; only a fingerprint is checked.</p>
+      <div class="chips" id="samplebtns"></div>
+      <div class="drop mini" id="drop" role="button" tabindex="0" aria-label="Choose a document to check"><strong>Drop a file or click to choose</strong></div>
+      <input id="file" type="file" hidden>
+      <div id="banner"></div>
+      <div id="result" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="strip" id="proofstrip" aria-label="Measured results" hidden></section>
+
+  <section class="pipeline" aria-label="How it works">
+    <div class="pstep"><span class="num">1</span><h3>Fingerprint</h3><p>Your browser turns the file into a 256-bit SHA-256 fingerprint. The file never leaves your device.</p></div>
+    <div class="pstep"><span class="num">2</span><h3>Proof</h3><p>The issuer's documents sit in a Merkle tree. A short path proves yours belongs to one signed root.</p></div>
+    <div class="pstep"><span class="num">3</span><h3>Signature</h3><p>The root is signed. Your browser re-checks the proof and signature itself, without trusting our answer.</p></div>
+    <div class="pstep"><span class="num">4</span><h3>Public log</h3><p>Every sealed batch is chained to the last, so history cannot be quietly rewritten.</p></div>
+  </section>
+
+  <section class="why card">
+    <h2 class="sec">Why it matters here</h2>
+    <p>In September 2026, Sri Lankan police reported raiding a house in Gampaha where they said 35 forged certificates, 51 official rubber stamps (including state universities') and embossing seals were seized <a href="/about#s1">[1]</a>. Stamps, seals and paper can be copied. A digital signature cannot be made without the issuer's secret key.</p>
+  </section>
+
+  <section class="explore" aria-label="Explore">
+    <a class="tilecard" href="/verify"><strong>Verify</strong><span>Full check with proof diagram, QR links and community reports</span></a>
+    <a class="tilecard" href="/wallet"><strong>Offline check</strong><span>Verify with a saved receipt, even with the internet off</span></a>
+    <a class="tilecard" href="/console"><strong>Issuer console</strong><span>Register, seal, revoke and print QR codes</span></a>
+    <a class="tilecard" href="/transparency"><strong>Transparency log</strong><span>The chain of every sealed batch, re-checked in your browser</span></a>
+    <a class="tilecard" href="/evidence"><strong>Evidence</strong><span>Measured results, and the weakness we found</span></a>
+    <a class="tilecard" href="/about"><strong>About and sources</strong><span>The story, honest limits, what's next</span></a>
+  </section>
+
+</main>
+<footer id="foot"><p>Demo build, not independently audited. Made for Cosmo Hacks 2026 by Jeyaraj Samirthan.</p></footer>
+<script type="module" src="/static/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+{
+  "generated_at": "2026-12-21 11:16 UTC",
+  "seed": 2026,
+  "machine": "Python 3.13.18 on Linux x86_64",
+  "tamper": {
+    "documents": 1000,
+    "batch_size": 100,
+    "batches": 10,
+    "genuine_accepted": 1000,
+    "false_rejections": 0,
+    "edits_tried": 1000,
+    "edits_caught": 1000,
+    "by_kind": {
+      "bit flip": {
+        "tried": 184,
+        "caught": 184
+      },
+      "byte replaced": {
+        "tried": 201,
+        "caught": 201
+      },
+      "two bytes swapped": {
+        "tried": 180,
+        "caught": 180
+      },
+      "byte appended": {
+        "tried": 216,
+        "caught": 216
+      },
+      "last byte removed": {
+        "tried": 219,
+        "caught": 219
+      }
+    },
+    "verify_ms_median": 4.19,
+    "verify_ms_p95": 5.43
+  },
+  "merkle": [
+    {
+      "documents": 1,
+      "proof_hashes": 0,
+      "proof_bytes": 0,
+      "build_ms": 0.0,
+      "proof_gen_ms_median": 0.0,
+      "verify_us_median": 0.1
+    },
+    {
+      "documents": 10,
+      "proof_hashes": 4,
+      "proof_bytes": 128,
+      "build_ms": 0.01,
+      "proof_gen_ms_median": 0.006,
+      "verify_us_median": 2.3
+    },
+    {
+      "documents": 100,
+      "proof_hashes": 7,
+      "proof_bytes": 224,
+      "build_ms": 0.06,
+      "proof_gen_ms_median": 0.075,
+      "verify_us_median": 3.9
+    },
+    {
+      "documents": 1000,
+      "proof_hashes": 10,
+      "proof_bytes": 320,
+      "build_ms": 0.6,
+      "proof_gen_ms_median": 0.589,
+      "verify_us_median": 5.0
+    },
+    {
+      "documents": 10000,
+      "proof_hashes": 14,
+      "proof_bytes": 448,
+      "build_ms": 6.47,
+      "proof_gen_ms_median": 5.993,
+      "verify_us_median": 7.4
+    }
+  ],
+  "log": {
+    "entries": 50,
+    "edit_trials": 300,
+    "edit_detected": 300,
+    "edit_located_exactly": 300,
+    "rewrite_with_rehash_trials": 49,
+    "rewrite_with_rehash_detected": 49,
+    "rewrite_last_entry_trials": 1,
+    "rewrite_last_entry_detected": 0
+  },
+  "runtime_seconds": 16.2
+}

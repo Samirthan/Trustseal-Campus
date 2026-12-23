@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issuer console · TrustSeal Campus</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="nav" id="nav"></header>
+<main>
+  <section class="hero">
+    <h1>Issuer console</h1>
+    <p>For schools, clubs and organisations. Documents are fingerprinted in your browser; only the fingerprint, title and type are sent.</p>
+  </section>
+
+  <section class="card" id="login">
+    <h2>Sign in</h2>
+    <div class="field"><label for="key">Issuer API key</label><input id="key" type="password" autocomplete="off" class="wide"></div>
+    <button class="primary" id="unlock">Unlock</button>
+    <p class="err" id="loginerr"></p>
+  </section>
+
+  <div id="app" hidden>
+    <section class="statsrow" id="stats"></section>
+
+    <section class="card">
+      <h2>1. Add documents</h2>
+      <div class="fields">
+        <div class="field"><label for="issuer">Issuing organisation</label><input id="issuer" maxlength="120" placeholder="e.g. Sri Lanka Technological Campus"></div>
+        <div class="field"><label for="dtype">Document type</label>
+          <select id="dtype"><option>Certificate</option><option>Transcript</option><option>Letter</option><option>Membership</option><option>Other</option></select></div>
+        <div class="field"><label for="expiry">Valid until (optional)</label><input id="expiry" type="date"></div>
+      </div>
+      <div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose documents to register"><strong>Drop one or many files</strong>They are fingerprinted here; nothing is uploaded.</div>
+      <input id="files" type="file" multiple hidden>
+      <div class="tablewrap queue" id="queuewrap" hidden>
+        <table><thead><tr><th>File</th><th>Title shown to verifiers</th><th>Fingerprint</th><th></th></tr></thead><tbody id="queue"></tbody></table>
+        <p class="note">Tip: use neutral titles. Avoid putting a student's name in the title if a certificate number is enough.</p>
+        <div class="actions"><button class="primary" id="register">Register documents</button><button id="clear">Clear</button></div>
+      </div>
+      <p id="regmsg" class="note"></p>
+    </section>
+
+    <section class="card">
+      <h2>2. Seal the batch</h2>
+      <p class="note">Sealing builds the Merkle tree, signs the root and appends it to the public transparency log.</p>
+      <button class="primary" id="seal">Seal pending documents</button> <span id="sealmsg" class="note"></span>
+    </section>
+
+    <section class="card">
+      <h2>3. Issued documents</h2>
+      <div class="tablewrap"><table><thead><tr><th>Title</th><th>Type</th><th>Status</th><th>Fingerprint</th><th>Actions</th></tr></thead><tbody id="docs"></tbody></table></div>
+      <p class="note" id="docsmsg"></p>
+    </section>
+  </div>
+</main>
+<footer id="foot"><p>Keep the API key secret. Anyone with it can issue and revoke documents.</p></footer>
+<script type="module" src="/static/console.js"></script>
+</body>
+</html>

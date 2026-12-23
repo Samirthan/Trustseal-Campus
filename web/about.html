@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About and sources · TrustSeal Campus</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="nav" id="nav"></header>
+<main>
+  <section class="hero"><p class="eyebrow">Cosmo Hacks 2026 · College/University division</p><h1>About TrustSeal Campus</h1>
+  <p>The story, the honest limits, and where every claim comes from.</p></section>
+
+  <section class="card" id="problem"><h2 class="sec">The problem</h2>
+    <p>A certificate, result sheet or scholarship letter is usually checked by eye: a stamp, a seal, a signature. All three can be copied. In September 2026 Sri Lankan police reported a raid in Gampaha that they said seized 35 forged certificates, 51 official rubber stamps (including state universities') and embossing seals, with fakes reportedly sold for Rs 25,000 to 50,000 and more for documents meant for overseas travel <a href="#s1">[1]</a>. Students, employers and community groups need a check that does not depend on how good a copy looks.</p></section>
+
+  <section class="card"><h2 class="sec">What it does</h2><ul class="plain">
+    <li>The issuer registers a document's SHA-256 fingerprint. Batches are sealed in a Merkle tree <a href="#s2">[2]</a> and the root is signed with Ed25519.</li>
+    <li>Anyone drops a file on the Verify page. The fingerprint is computed in the browser; the file is never uploaded.</li>
+    <li>The browser re-checks the proof and signature itself, so it does not have to trust the server's answer.</li>
+    <li>Sealed batches are chained in a public transparency log, in the spirit of Certificate Transparency <a href="#s3">[3]</a>.</li>
+    <li>Issuers can revoke or expire documents. A QR code on a printed document links to its check page. Anyone can report a suspected fake.</li>
+    <li>A receipt can be checked fully offline on the Offline check page.</li></ul></section>
+
+  <section class="card"><h2 class="sec">How it compares</h2><div class="tablewrap"><table class="compare">
+    <thead><tr><th></th><th>Stamp and seal</th><th>Emailing a PDF</th><th>Central database lookup</th><th>TrustSeal</th></tr></thead><tbody>
+    <tr><th>Copy-proof</th><td>No</td><td>No</td><td>Yes</td><td>Yes: needs the issuer's key</td></tr>
+    <tr><th>Edit detected</th><td>By eye</td><td>No</td><td>Yes</td><td>Any one-byte change</td></tr>
+    <tr><th>File stays private</th><td>Yes</td><td>No</td><td>Often uploaded</td><td>Yes: only a fingerprint is checked</td></tr>
+    <tr><th>Checks without trusting the server</th><td>n/a</td><td>No</td><td>No</td><td>Yes: proof and signature re-checked in the browser</td></tr>
+    <tr><th>History cannot be quietly rewritten</th><td>No</td><td>No</td><td>Not usually</td><td>Hash-chained log (with the limit below)</td></tr></tbody></table></div></section>
+
+  <section class="card"><h2 class="sec">Honest limits</h2><ul class="plain">
+    <li>This is a hackathon demo. It has not had an independent security audit.</li>
+    <li>It proves that an issuer registered this exact file. It does not prove the issuer is who it claims. Users must compare the key fingerprint with one their school publishes.</li>
+    <li>The newest transparency-log entry can be rewritten unnoticed unless the head hash is published somewhere else. Publishing it automatically is on the roadmap. See <a href="/evidence">Evidence</a>.</li>
+    <li>The post-quantum ML-DSA option <a href="#s4">[4]</a> is experimental and not covered by CI.</li>
+    <li>Demo documents are fictional and marked SAMPLE. The dev signing key is stored on disk; production would use a cloud KMS.</li>
+    <li>It cannot tell whether the content of a registered document is truthful.</li></ul></section>
+
+  <section class="card"><h2 class="sec">Challenges and what we learned</h2><ul class="plain">
+    <li>A strict Content Security Policy (no inline scripts or styles) forced the whole UI to be built with safe DOM calls only. A test now enforces it.</li>
+    <li>Writing our own evidence script found two real weaknesses in our design (the newest log entry, and slow proof generation). We published them instead of hiding them.</li>
+    <li>Hashing the exact bytes means even re-saving a PDF changes its fingerprint. Issuers must hand out the sealed file unchanged.</li></ul></section>
+
+  <section class="card"><h2 class="sec">What's next</h2><ul class="plain">
+    <li>Auto-publish the log head; cache the Merkle tree for faster proofs.</li>
+    <li>Cloud KMS signing and per-issuer keys.</li>
+    <li>Sinhala and Tamil interface, reviewed by native speakers.</li>
+    <li>Accessibility audit, and trials with real student unions.</li>
+    <li>See <code>docs/ROADMAP.md</code> and <code>docs/FUTURE_CAMPUS.md</code>.</li></ul></section>
+
+  <section class="card"><h2 class="sec">Built with</h2><p class="pills">
+    <a class="pill" href="https://pypi.org/project/fastapi/">FastAPI (MIT)</a><a class="pill" href="https://pypi.org/project/uvicorn/">Uvicorn (BSD-3)</a>
+    <a class="pill" href="https://pypi.org/project/pydantic/">Pydantic (MIT)</a><a class="pill" href="https://pypi.org/project/cryptography/">cryptography (Apache-2.0 or BSD-3)</a>
+    <a class="pill" href="https://pypi.org/project/segno/">Segno (BSD)</a><a class="pill" href="https://pypi.org/project/pytest/">pytest (MIT)</a></p>
+    <p class="note"><strong>AI disclosure:</strong> an AI assistant (Claude) helped write code, tests and docs. The author directed the design, ran everything and is responsible for the submission. <strong>Prior work:</strong> none for this project; it was built during the Cosmo Hacks 2026 window. <strong>Team:</strong> Jeyaraj Samirthan, SLTC (solo).</p></section>
+
+  <section class="card"><h2 class="sec">Sources</h2><ol class="sources">
+    <li id="s1">Hiru News, 20 Sep 2026, police raid on a fake-certificate printing racket in Gampaha: <a href="https://hirunews.lk/en/489679/police-raid-fake-certificate-printing-racket-in-gampaha-27-year-old-suspect-arrested">hirunews.lk</a>. These are police allegations reported by the outlet.</li>
+    <li id="s2">Merkle tree: <a href="https://en.wikipedia.org/wiki/Merkle_tree">Wikipedia</a>.</li>
+    <li id="s3">RFC 6962, Certificate Transparency: <a href="https://www.rfc-editor.org/rfc/rfc6962">rfc-editor.org</a>.</li>
+    <li id="s4">NIST FIPS 204, ML-DSA, 13 Aug 2024: <a href="https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.204.pdf">nist.gov</a>.</li></ol></section>
+</main>
+<footer id="foot"><p>Demo build, not independently audited.</p></footer>
+<script type="module" src="/static/about.js"></script>
+</body>
+</html>

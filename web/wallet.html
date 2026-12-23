@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline check · TrustSeal Campus</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="nav" id="nav"></header>
+<main>
+  <section class="hero">
+    <h1>Check a certificate offline</h1>
+    <p>Choose the certificate and the receipt file its issuer gave you. Everything is checked inside this page. It makes no network request, so you can turn the internet off after the page loads.</p>
+  </section>
+  <section class="card">
+    <div class="fields">
+      <div class="field"><label for="cert">1. The certificate file</label><input id="cert" type="file"></div>
+      <div class="field"><label for="bundle">2. The receipt file (.json)</label><input id="bundle" type="file" accept=".json,application/json"></div>
+    </div>
+    <div id="out" role="status" aria-live="polite"></div>
+  </section>
+  <section class="card">
+    <h2>Read this before you trust a result</h2>
+    <p class="note">A receipt carries its own public key. Anyone can make a receipt with a key of their own, so a green result is only meaningful if the <strong>key fingerprint shown matches the one your school publishes</strong>. Offline checks also cannot see revocation: use the <a href="/verify">Verify page</a> for that.</p>
+  </section>
+</main>
+<footer id="foot"></footer>
+<script type="module" src="/static/wallet.js"></script>
+</body>
+</html>
